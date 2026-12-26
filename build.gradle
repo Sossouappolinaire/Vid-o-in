@@ -1,0 +1,23 @@
+plugins {
+    id 'com.android.application' version '8.5.2'
+}
+android {
+    namespace 'com.studio.videoia'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.studio.videoia'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { abortOnError false }
+}
+dependencies {
+    implementation 'androidx.media3:media3-transformer:1.4.1'
+    implementation 'androidx.media3:media3-common:1.4.1'
+}
