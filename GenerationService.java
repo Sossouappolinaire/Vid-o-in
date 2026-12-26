@@ -106,6 +106,7 @@ public class GenerationService extends Service {
                 }
             }
             int erreurs = 0;
+            String derniere = "";
             for (int i = 0; panne == null && i < projet.scenes.size(); i++) {
                 Projet.Scene s = projet.scenes.get(i);
                 if (s.estPrete() || s.texte.trim().isEmpty()) continue;
@@ -116,6 +117,7 @@ public class GenerationService extends Service {
                     informer(faites + " / " + total + " vidéos générées");
                 } catch (IOException | JSONException e) {
                     erreurs++;
+                    derniere = "\nÉtape : " + s.etat + "\nCause : " + e.getMessage();
                     s.etat = "Échec : " + e.getMessage();
                     projet.sauver(this);
                     // Toutes les clés sont indisponibles : inutile d'insister sur la suite.
@@ -127,7 +129,7 @@ public class GenerationService extends Service {
             if (faites < total) {
                 informer((projet.signature() == null ? "Aucune vidéo générée. " : "Film incomplet enregistré : "
                         + faites + " / " + total + " vidéos. ")
-                        + (panne != null ? panne : erreurs + " échec(s)."));
+                        + (panne != null ? panne : erreurs + " échec(s)." + derniere));
             }
         } catch (InterruptedException e) {
             informer("Génération arrêtée.");
