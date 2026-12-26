@@ -93,8 +93,7 @@ public class AgnesApi {
                 .put("mode", "keyframe")
                 .put("first_frame", premiereImage)
                 .put("seconds", String.valueOf(secondes))
-                .put("size", "720P")
-                .put("aspect_ratio", format);
+                .put("size", "720P");
         return appel("POST", BASE + "/v1/videos", corps).getString("video_id");
     }
 
