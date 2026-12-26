@@ -29,9 +29,8 @@ public class Montage {
                     new EditedMediaItem.Builder(MediaItem.fromUri(Uri.fromFile(new File(v)))).build()
             );
         }
-        Composition composition = new Composition.Builder(
-                new EditedMediaItemSequence.Builder(morceaux).build()
-        ).build();
+        EditedMediaItemSequence sequence = new EditedMediaItemSequence(morceaux);
+        Composition composition = new Composition.Builder(sequence).build();
         Transformer transformer = new Transformer.Builder(c)
                 .setVideoMimeType(MimeTypes.VIDEO_H264)
                 .setAudioMimeType(MimeTypes.AUDIO_AAC)
