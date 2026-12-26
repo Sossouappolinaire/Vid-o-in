@@ -25,9 +25,13 @@ public class Montage {
     static Transformer assembler(Context c, List<String> videos, File sortie, Fin fin) {
         List<EditedMediaItem> morceaux = new ArrayList<>();
         for (String v : videos) {
-            morceaux.add(new EditedMediaItem.Builder(MediaItem.fromUri(Uri.fromFile(new File(v)))).build());
+            morceaux.add(
+                    new EditedMediaItem.Builder(MediaItem.fromUri(Uri.fromFile(new File(v)))).build()
+            );
         }
-        Composition composition = new Composition.Builder(new EditedMediaItemSequence(morceaux.toArray(new EditedMediaItem[0]))).build();
+        Composition composition = new Composition.Builder(
+                new EditedMediaItemSequence.Builder(morceaux).build()
+        ).build();
         Transformer transformer = new Transformer.Builder(c)
                 .setVideoMimeType(MimeTypes.VIDEO_H264)
                 .setAudioMimeType(MimeTypes.AUDIO_AAC)
